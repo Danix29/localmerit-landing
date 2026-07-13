@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-dark font-body text-dark antialiased;
+  }
+
+  /* Focus visible con outline gold 2px en todos los elementos interactivos */
+  :focus-visible {
+    outline: 2px solid theme('colors.gold');
+    outline-offset: 2px;
+  }
+
+  /* Sobre fondos gold el anillo gold sería invisible (1:1): usar dark (6.4:1) */
+  .bg-gold :focus-visible {
+    outline-color: theme('colors.dark');
+  }
+}
+
+/* prefers-reduced-motion: desactiva animaciones, transiciones y smooth scroll */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
