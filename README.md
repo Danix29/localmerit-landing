@@ -1,54 +1,53 @@
-# LocalMérit — Landing de product showcase
+<div align="center">
 
-Landing de presentación de **LocalMérit**, una app de recomendaciones turísticas
-locales con recompensas por mérito. Muestra dos previsualizaciones de la app en
-frames de dispositivo realistas: un iPhone con el feed 100 % orgánico y un
-Android con el carril publicitario diferenciado (badge "Sin pay-to-rank" entre
-ambos).
+# LocalMérit — Product Showcase Landing
+
+**Landing de presentación de LocalMérit (`nomad`): recomendaciones turísticas hechas por residentes con recompensas por mérito.**<br />
+Muestra dos previsualizaciones en marcos de dispositivo realistas: un iPhone con el feed 100 % orgánico y un Android con el carril publicitario claramente separado (*"Sin pay-to-rank"*).
+
+[![Demo en vivo](https://img.shields.io/badge/Demo_en_vivo-danix29.github.io%2Flocalmerit--landing-111111?style=for-the-badge)](https://danix29.github.io/localmerit-landing/)
+[![CI](https://github.com/Danix29/localmerit-landing/actions/workflows/ci-pages.yml/badge.svg)](https://github.com/Danix29/localmerit-landing/actions/workflows/ci-pages.yml)
+[![React 18](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-5-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
+
+Prototipo funcional interactivo: **[nomad](https://github.com/Danix29/nomad)** · **[Probar la app](https://danix29.github.io/nomad/)**
+
+</div>
+
+---
+
+## Capturas
+
+| Hero | Comparativa en dispositivos |
+|:---:|:---:|
+| ![Hero de LocalMérit](docs/screenshots/hero.png) | ![Previsualización en iPhone y Android](docs/screenshots/devices.png) |
+
+---
 
 ## Stack
 
 - **React 18** + **Vite 5**
-- **Tailwind CSS 3** (solo clases utility; tokens de diseño en `tailwind.config.js`)
-- Tipografía: [Syne](https://fonts.google.com/specimen/Syne) 700/800 (display) +
-  [Inter](https://fonts.google.com/specimen/Inter) (body), desde Google Fonts
-- Sin dependencias de UI externas
+- **Tailwind CSS 3** con tokens de diseño en `tailwind.config.js`
+- **Tipografía:** [Syne](https://fonts.google.com/specimen/Syne) (display) + [Inter](https://fonts.google.com/specimen/Inter) (body)
+- Sin dependencias externas de UI
 
-## Arrancar en local
+## Ejecución en local
 
-Requiere Node.js ≥ 18. **Esta máquina usa una copia portable en
-`C:\Claude\.tools\node`** (no hay Node en el PATH del sistema); hay dos opciones:
+Requiere **Node.js ≥ 18**.
 
-```powershell
-# Opción A: doble clic o ejecutar el wrapper (configura el PATH él solo)
-.\dev.cmd
-
-# Opción B: añadir el Node portable al PATH de la sesión
-$env:Path = 'C:\Claude\.tools\node;' + $env:Path
-npm run dev      # dev server en http://localhost:5173
-npm run build    # build de producción en dist/
-npm run preview  # sirve dist/
+```bash
+npm install
+npm run dev      # Servidor de desarrollo en http://localhost:5173
+npm run build    # Build de producción en dist/
+npm run preview  # Previsualizar el build localmente
 ```
 
-## Estructura
+## Relación con `nomad`
 
-```
-src/
-├── App.jsx                    # Hero → Showcase → FooterCTA
-└── components/
-    ├── HeroSection.jsx        # Eyebrow + headline 2 líneas + CTAs (fondo #0F1C2E con puntos gold)
-    ├── DeviceShowcase.jsx     # Gradiente radial, devices rotados ±4°/3°, hexágono "Sin pay-to-rank"
-    ├── IPhoneFrame.jsx        # 9:19.5, radios 54/48, notch 120×34, home indicator 140px
-    ├── AndroidFrame.jsx       # 9:19, radios 40/32, punch-hole 14px, sin home indicator
-    ├── AppScreen.jsx          # variant: 'organic' | 'ad' · platform: 'ios' | 'android'
-    └── FooterCTA.jsx          # Captura de email sobre fondo gold
-```
+Este repositorio contiene la **landing de producto** (marca original *LocalMérit*). El prototipo web interactivo con el modelo de mérito, el mapa y el simulador de reparto del pool vive en **[Danix29/nomad](https://github.com/Danix29/nomad)**.
 
-## Accesibilidad y calidad
+## Licencia
 
-- Breakpoints 640 / 768 / 1024 / 1280; en <768 px los devices se apilan sin rotación
-- `prefers-reduced-motion` desactiva animaciones (el hexágono solo flota con `motion-safe`)
-- `:focus-visible` con outline de 2 px en todos los interactivos (gold sobre fondos
-  oscuros, dark dentro del footer gold para mantener ≥ 3:1)
-- Landmarks semánticos (`main`, `footer`, `section`/`nav`/`article` con `aria-label`),
-  gráficos decorativos con `aria-hidden="true"`
+Distribuido bajo la licencia [MIT](LICENSE).
